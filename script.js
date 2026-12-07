@@ -2,10 +2,10 @@
 let playerName = prompt('What is your name?');
 
 if (playerName === '' || playerName === null) {
-	playerName = 'Player'
+	playerName = 'your'
 }
 
-document.getElementById('greeting').textContent = 'Welcome, ' + playerName + '!';
+document.getElementById('greeting').textContent = playerName + "\'s choice";
 document.getElementById('playerLabel').textContent = playerName
 
 //Set scoring variables
@@ -21,15 +21,15 @@ let randomNumber = Math.floor(Math.random() * 3);
 let computerChoice;
 
 if (randomNumber === 0) {
-	computerChoice = 'rock'
+	computerChoice = 'grok'
 } else if (randomNumber === 1) {
-	computerChoice = 'paper'
+	computerChoice = 'perplexity'
 } else {
-	computerChoice = 'scissors'
+	computerChoice = 'trinity'
 }
 console.log('Computer\'s choice:  '+ computerChoice)
 
 //Show choices as images
-document.getElementById('playerImg').src = 'images/' + playerChoice + '.svg'
-document.getElementById('computerImg').src = 'images/' + computerChoice + '.svg'
+document.getElementById('playerImg').src = 'images/' + playerChoice + '.png'
+document.getElementById('computerImg').src = 'images/' + computerChoice + '.png'
 }

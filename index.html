@@ -10,9 +10,9 @@
 <body>
   <nav class="topbar" aria-label="Primary">
     <div class="model-links">
-      <button type="button" class="model-link" onclick="playRound('Rock')">grok</button>
-      <button type="button" class="model-link" onclick="playRound('Paper')">perplexity</button>
-      <button type="button" class="model-link" onclick="playRound('Scissors')">trinity</button>
+      <button type="button" class="model-link" onclick="playRound('Grok')">grok</button>
+      <button type="button" class="model-link" onclick="playRound('Perplexity')">perplexity</button>
+      <button type="button" class="model-link" onclick="playRound('Trinity')">trinity</button>
     </div>
 
     <div class="scoreboard">
@@ -26,39 +26,42 @@
       </div>
     </div>
   </nav>
-
-  <main class="game-shell">
-    <section class="choice-column player-column">
+  <div class="container-fluid justify-content-center d-flex">
+  <main class="game-shell g-2 p-2">
+    <section class="choice-column player-column col-4 col-md-12">
       <h1 class="choice-heading" id="greeting">your choice</h1>
       <div class="choice-card">
-        <img id="playerImg" src="images/mystery.svg" alt="Player choice">
+        <img id="playerImg" src="images/claude.png" alt="Player choice">
       </div>
     </section>
 
-    <section class="center-stage">
-      <div class="versus" aria-hidden="true"></div>
+    <section class="center-stage col-4 col-md-12">
+      <div class="versus" aria-hidden="true">
+        <img src="images/versus.png" alt="versusImg">
+      </div>
       <p class="round-result" id="roundResult">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
         incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
         exercitation ullamco laboris.
       </p>
 
-      <h2 class="opinion-title">gpt&apos;s opinion</h2>
+      <h1 class="opinion-title">gpt's opinion</h1>
 
-      <section class="win-banner text-center d-none" id="winBanner">
+      <section class="win-banner text-center d-none col-4 col-md-12" id="winBanner">
         <h2 id="winMessage">Series over!</h2>
         <button class="btn btn-reset" id="resetBtn">Play Again</button>
       </section>
     </section>
 
     <section class="choice-column computer-column">
-      <h2 class="choice-heading">comp. choice</h2>
+      <h1 class="choice-heading">comp. choice</h1>
       <div class="choice-card">
-        <img id="computerImg" src="images/mystery.svg" alt="Computer choice">
+        <img id="computerImg" src="images/claude.png" alt="Computer choice">
       </div>
     </section>
   </main>
 
   <script src="script.js"></script>
+  </div>
 </body>
 </html>
