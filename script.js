@@ -1,12 +1,12 @@
 //Get Username to use in site
-let playerName = prompt(“What is your name?”);
+let playerName = prompt('What is your name?');
 
-if (playerName === “” || playerName === null) {
-	playerName = “Player”
+if (playerName === '' || playerName === null) {
+	playerName = 'Player'
 }
 
-document.getElementById(‘greeting’).textContent = “Welcome, “ + playerName + “!”;
-document.getElementById(‘playerLabel’).textContent = playerName
+document.getElementById('greeting').textContent = 'Welcome, ' + playerName + '!';
+document.getElementById('playerLabel').textContent = playerName
 
 //Set scoring variables
 let playerWins = 0
@@ -14,22 +14,22 @@ let computerWins = 0
 
 //Function that plays the game
 function playRound(playerChoice) {
-	console.log(“Player picked: “ + playerChoice);
-}
+	console.log('Player picked: ' + playerChoice);
 
 //Get the computer choice
 let randomNumber = Math.floor(Math.random() * 3);
-Let computerChoice;
+let computerChoice;
 
 if (randomNumber === 0) {
-	computerChoice = “rock”
+	computerChoice = 'rock'
 } else if (randomNumber === 1) {
-	computerChoice = “paper”
+	computerChoice = 'paper'
 } else {
-	computerChoice = “scissors”
+	computerChoice = 'scissors'
 }
-console.log(“Computer’s choice: “ + computerChoice)
+console.log('Computer\'s choice:  '+ computerChoice)
 
 //Show choices as images
-document.getElementById(“playerImg”).src = “images/” + playerChoice + “.svg”
-document.getElementById(“computerImg”).src = “images/” + computerChoice+ “.svg”
+document.getElementById('playerImg').src = 'images/' + playerChoice + '.svg'
+document.getElementById('computerImg').src = 'images/' + computerChoice + '.svg'
+}
