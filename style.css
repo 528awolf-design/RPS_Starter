@@ -20,9 +20,10 @@ body {
 
 body {
   background-color: var(--matrix);
-  background-image:
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0, rgba(0, 0, 0, 0.18) 2px, transparent 2px, transparent 31px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='150' viewBox='0 0 96 150'%3E%3Cg fill='%2338cf3d' font-family='monospace' font-size='12'%3E%3Ctext x='3' y='12'%3E0101%3C/text%3E%3Ctext x='34' y='24'%3E10110%3C/text%3E%3Ctext x='65' y='15'%3E011%3C/text%3E%3Ctext x='12' y='43'%3E1101%3C/text%3E%3Ctext x='48' y='55'%3E00101%3C/text%3E%3Ctext x='3' y='72'%3E101%3C/text%3E%3Ctext x='29' y='87'%3E01110%3C/text%3E%3Ctext x='70' y='77'%3E100%3C/text%3E%3Ctext x='8' y='105'%3E00101%3C/text%3E%3Ctext x='51' y='118'%3E1110%3C/text%3E%3Ctext x='23' y='137'%3E01001%3C/text%3E%3Ctext x='67' y='145'%3E1011%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("images/background.png");
+  background-size:cover;
+  background-attachment:fixed;
+  background-position: top;
   color: var(--line);
   font-family: "Courier New", monospace;
   overflow-x: hidden;
