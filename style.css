@@ -1,5 +1,5 @@
 :root {
-  --bar: #70855b;
+  --bar: #49583a;
   --cyan: #9aaf7b;
   --green: #47ff4a;
   --matrix: #071407;
@@ -132,9 +132,9 @@ input {
 }
 
 .choice-card {
-  --choice-size: 360px;
+  --choice-size: min(400px, 100%);
   width: var(--choice-size);
-  height: calc(var(--choice-size) * 1.45);
+  aspect-ratio: 1 / 1.45;
   max-width: 100%;
   margin: 0 auto;
   position: relative;
@@ -158,26 +158,20 @@ input {
   top: 0;
   left: 0;
   width: 100%;
-  height: var(--choice-size);
+  height: 69%;
   object-fit: contain;
   display: block;
 }
 
-.choice-card .choice-avatar,
-#playerImg[src="images/human.png"],
-#computerImg[src="images/robot.png"] {
-  z-index: 0;
-  left: 50%;
-  width: 114%;
-  height: auto;
-  max-width: none;
-  transform: translateX(-50%);
+#playerImg[src]:not([src=""]),
+#computerImg[src]:not([src=""]) {
+  transform: scale(0.7);
+  transform-origin: center;
 }
 
-#playerImg:not([src="images/human.png"]),
-#computerImg:not([src="images/robot.png"]) {
-  transform: scale(0.65);
-  transform-origin: center;
+#playerImg[src="images/trinity.png"],
+#computerImg[src="images/trinity.png"] {
+  top: -5.2%;
 }
 
 .choice-card img:not([src]),
@@ -235,22 +229,6 @@ input {
   filter: brightness(0) invert(1);
   opacity: 1;
   pointer-events: none;
-}
-
-.opinion-title {
-  margin: 64px 0 0;
-  font-family: Impact, "Arial Black", sans-serif;
-  font-size: 38px;
-  line-height: 0.82;
-  letter-spacing: 1px;
-  text-transform: lowercase;
-  text-shadow: 3px 3px 0 #21351f;
-}
-
-.opinion-title span {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: 34px;
 }
 
 .how-to-play {
@@ -323,18 +301,6 @@ input {
   padding: 12px 38px;
 }
 
-@media (max-width: 1100px) {
-  .choice-card {
-    --choice-size: 220px;
-  }
-
-  .choice-card .choice-avatar,
-  #playerImg[src="images/human.png"],
-  #computerImg[src="images/robot.png"] {
-    width: 115%;
-  }
-}
-
 @media (max-width: 767.98px) {
   body {
     background-size: auto, 96px 150px;
@@ -386,21 +352,12 @@ input {
   }
 
   .choice-card {
-    --choice-size: min(220px, 38vw);
-  }
-
-  .choice-card .choice-avatar,
-  #playerImg[src="images/human.png"],
-  #computerImg[src="images/robot.png"] {
-    width: 118%;
-  }
-
-  .center-stage {
-    height: 410px;
+    --choice-size: min(240px, 100%);
   }
 
   .versus {
     height: 90px;
+    transform: translateY(-32px) rotate(-4deg);
   }
 
   .versus img {
@@ -417,16 +374,6 @@ input {
 
   .round-result::before {
     width: min(240px, 90vw);
-  }
-
-  .opinion-title {
-    margin-top: 36px;
-    font-size: 28px;
-  }
-
-  .opinion-title span {
-    margin-top: 5px;
-    font-size: 25px;
   }
 
   .how-to-play {
