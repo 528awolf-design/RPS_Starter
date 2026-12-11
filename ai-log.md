@@ -14,6 +14,6 @@
 
 ## Upgrade 3 (bonus):
 
-**What I asked AI: nooooo you gotta make the human.png and robot.png have their heads covered by the white circles, and scale them appropeiately. DO. NOT. TOUCH. THE. JAVASCRIPT.**
+**What I asked AI: use rows/columns w/ boostrap to make everything spaced better on smaller devices. make the logos for grok, perplexity, and trinity smaller so they adequately fit in the circles. make sure human.png and robot.png are persistent when a selection button is clicked. move the welcome user text farther down, same with the whole how to play section. DO NOT TOUCH THE JAVASCRIPT**
 
 **What the new code does (in my own words):**

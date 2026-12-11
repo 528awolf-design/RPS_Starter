@@ -13,7 +13,6 @@
 
 html,
 body {
-  min-width: 320px;
   min-height: 100%;
   margin: 0;
 }
@@ -35,13 +34,18 @@ input {
 }
 
 .topbar {
-  height: 56px;
+  min-height: 56px;
+  height: auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   padding: 0 12px;
   background: var(--bar);
   border-bottom: 4px solid #4d5944;
+}
+
+.topbar-row {
+  width: 100%;
+  margin: 0;
 }
 
 .model-links,
@@ -105,30 +109,12 @@ input {
 
 .game-shell {
   max-width: 1280px;
-  min-height: 904px;
   margin: 0 auto;
-  padding: 28px 12px 24px;
-  display: grid;
-  grid-template-columns: 360px 430px 360px;
-  grid-template-areas:
-    "player center computer"
-    "rules rules rules";
-  justify-content: space-between;
-  align-content: start;
-  column-gap: 18px;
-  row-gap: 0;
+  padding: 28px 12px 48px;
 }
 
 .choice-column {
   text-align: center;
-}
-
-.player-column {
-  grid-area: player;
-}
-
-.computer-column {
-  grid-area: computer;
 }
 
 .choice-heading {
@@ -149,6 +135,7 @@ input {
   --choice-size: 360px;
   width: var(--choice-size);
   height: calc(var(--choice-size) * 1.45);
+  max-width: 100%;
   margin: 0 auto;
   position: relative;
 }
@@ -176,14 +163,21 @@ input {
   display: block;
 }
 
+.choice-card .choice-avatar,
 #playerImg[src="images/human.png"],
 #computerImg[src="images/robot.png"] {
   z-index: 0;
   left: 50%;
-  width: 140%;
+  width: 114%;
   height: auto;
   max-width: none;
   transform: translateX(-50%);
+}
+
+#playerImg:not([src="images/human.png"]),
+#computerImg:not([src="images/robot.png"]) {
+  transform: scale(0.65);
+  transform-origin: center;
 }
 
 .choice-card img:not([src]),
@@ -192,7 +186,6 @@ input {
 }
 
 .center-stage {
-  grid-area: center;
   min-width: 0;
   text-align: center;
   position: relative;
@@ -212,11 +205,15 @@ input {
 }
 
 .round-result {
-  width: 390px;
-  min-height: 145px;
+  width: min(340px, 100%);
+  aspect-ratio: 1;
   margin: 2px auto 0;
+  padding: 20px;
   position: relative;
   isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #edf4ea;
   font-family: "Trebuchet MS", Arial, sans-serif;
   font-size: 18px;
@@ -231,7 +228,7 @@ input {
   z-index: -1;
   top: 50%;
   left: 50%;
-  width: 340px;
+  width: min(340px, 100%);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   background: url("images/chatgpt.png") center / contain no-repeat;
@@ -241,7 +238,7 @@ input {
 }
 
 .opinion-title {
-  margin: 8px 0 0;
+  margin: 64px 0 0;
   font-family: Impact, "Arial Black", sans-serif;
   font-size: 38px;
   line-height: 0.82;
@@ -257,10 +254,8 @@ input {
 }
 
 .how-to-play {
-  grid-area: rules;
-  width: 1154px;
-  height: 365px;
-  margin: 25px auto 0;
+  max-width: 1154px;
+  margin: 48px auto 0;
   text-align: center;
 }
 
@@ -276,7 +271,7 @@ input {
 }
 
 .rules-table {
-  height: 310px;
+  min-height: 310px;
   border: 3px solid #cbd4c7;
   background: rgba(0, 0, 0, 0.84);
   display: grid;
@@ -329,33 +324,24 @@ input {
 }
 
 @media (max-width: 1100px) {
-  .topbar {
-    height: 68px;
-  }
-
-  .game-shell {
-    grid-template-columns: minmax(220px, 1fr) 300px minmax(220px, 1fr);
-  }
-
   .choice-card {
     --choice-size: 220px;
   }
 
-  .how-to-play {
-    width: calc(100% - 32px);
+  .choice-card .choice-avatar,
+  #playerImg[src="images/human.png"],
+  #computerImg[src="images/robot.png"] {
+    width: 115%;
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767.98px) {
   body {
     background-size: auto, 96px 150px;
   }
 
   .topbar {
-    height: 64px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-rows: 34px;
+    min-height: 64px;
     padding: 5px 8px;
   }
 
@@ -377,7 +363,7 @@ input {
   }
 
   .score-box {
-    width: 86px;
+    width: clamp(74px, 22vw, 86px);
     height: 31px;
     padding: 0 6px;
     font-size: 11px;
@@ -388,16 +374,8 @@ input {
   }
 
   .game-shell {
-    max-width: 412px;
-    min-height: 1080px;
-    padding: 10px 8px 16px;
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "player player"
-      "center center"
-      "computer computer"
-      "rules rules";
-    row-gap: 0;
+    max-width: 520px;
+    padding: 16px 8px 32px;
   }
 
   .choice-heading {
@@ -408,11 +386,17 @@ input {
   }
 
   .choice-card {
-    --choice-size: 152px;
+    --choice-size: min(220px, 38vw);
+  }
+
+  .choice-card .choice-avatar,
+  #playerImg[src="images/human.png"],
+  #computerImg[src="images/robot.png"] {
+    width: 140%;
   }
 
   .center-stage {
-    height: 330px;
+    height: 410px;
   }
 
   .versus {
@@ -425,18 +409,18 @@ input {
   }
 
   .round-result {
-    width: 220px;
-    min-height: 108px;
+    width: min(240px, 90vw);
     margin-top: -7px;
+    padding: 12px;
     font-size: 11px;
   }
 
   .round-result::before {
-    width: 190px;
+    width: min(240px, 90vw);
   }
 
   .opinion-title {
-    margin-top: -2px;
+    margin-top: 36px;
     font-size: 28px;
   }
 
@@ -454,9 +438,7 @@ input {
   }
 
   .how-to-play {
-    width: 100%;
-    height: 330px;
-    margin-top: 20px;
+    margin-top: 40px;
   }
 
   .how-to-play h2 {

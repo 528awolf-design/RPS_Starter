@@ -32,4 +32,28 @@ console.log('Computer\'s choice:  '+ computerChoice)
 //Show choices as images
 document.getElementById('playerImg').src = 'images/' + playerChoice + '.png'
 document.getElementById('computerImg').src = 'images/' + computerChoice + '.png'
+
+
+//Score bug
+let scoreResult
+if (playerChoice === computerChoice) {
+	scoreResult = "⚖️ The stars have aligned! Both AIs unleash equally powerful magic, leaving the battlefield in a mysterious stalemate!"
+} else if (playerChoice === 'grok' && computerChoice === 'trinity') {
+	playerWins += 1
+	scoreResult = "🐉 With lightning-fast thinking and a fiery comeback, Grok storms the castle and claims victory!"
+} else if (playerChoice === 'perplexity' && computerChoice === 'grok') {
+	playerWins += 1
+	scoreResult = "📚 Armed with ancient knowledge and endless curiosity, Perplexity outsmarts the mighty Grok! A legendary victory!" 
+} else if (playerChoice === 'trinity' && computerChoice === 'perplexity') {
+	playerWins += 1
+	scoreResult = "✨ From the depths of the digital cosmos, Trinity emerges victorious!"
+} else {
+	computerWins += 1
+	scoreResult = "🏆 Alas, the stars have chosen another champion! Your digital destiny shall have to wait another day. Retreat, recharge, and prepare for your next legendary showdown! ✨⚔️"
+}
+
+
+document.getElementById("playerScore").textContent = playerWins
+document.getElementById("computerScore").textContent = computerWins
+document.getElementById("roundResult").textContent = scoreResult
 }
