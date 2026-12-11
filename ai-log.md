@@ -14,6 +14,6 @@
 
 ## Upgrade 3 (bonus):
 
-**What I asked AI:**
+**What I asked AI: nooooo you gotta make the human.png and robot.png have their heads covered by the white circles, and scale them appropeiately. DO. NOT. TOUCH. THE. JAVASCRIPT.**
 
 **What the new code does (in my own words):**
