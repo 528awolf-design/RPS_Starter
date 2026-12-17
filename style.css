@@ -28,13 +28,71 @@ body {
   overflow-x: hidden;
 }
 
+.loading-screen {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 20px;
+  background: var(--matrix);
+  animation: hide-loading-screen 0.5s ease 2.5s forwards;
+}
+
+.loading-image {
+  width: min(220px, 55vw);
+  height: auto;
+  animation: spin-loading-image 1.5s linear infinite;
+}
+
+.loading-label {
+  margin: 0;
+  color: var(--line);
+  font-size: clamp(24px, 5vw, 40px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.loading-dots span {
+  opacity: 0.15;
+  animation: pulse-loading-dot 1.2s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes spin-loading-image {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-loading-dot {
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes hide-loading-screen {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 button,
 input {
   font: inherit;
 }
 
 .topbar {
-  min-height: 56px;
+  min-height: 80px;
   height: auto;
   display: flex;
   align-items: center;
@@ -57,7 +115,7 @@ input {
 
 .model-link,
 .score-box {
-  height: 34px;
+  height: 50px;
   border: 0;
   border-radius: 5px;
   background: #71855a;
@@ -161,6 +219,28 @@ input {
   height: 69%;
   object-fit: contain;
   display: block;
+}
+
+.player-column .drop-instruction {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 18%;
+  color: #26331f;
+  font-size: clamp(14px, 2vw, 22px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  pointer-events: none;
+}
+
+#playerImg[src]:not([src=""]) + .drop-instruction {
+  display: none;
 }
 
 #playerImg[src]:not([src=""]),

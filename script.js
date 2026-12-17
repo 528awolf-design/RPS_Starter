@@ -57,3 +57,22 @@ document.getElementById("playerScore").textContent = playerWins
 document.getElementById("computerScore").textContent = computerWins
 document.getElementById("roundResult").textContent = scoreResult
 }
+
+document.querySelectorAll('.model-link[data-choice]').forEach((button) => {
+	const choice = button.dataset.choice
+	button.addEventListener('click', () => playRound(choice))
+	button.addEventListener('dragstart', (event) => {
+		event.dataTransfer.setData('text/plain', choice)
+	})
+})
+const dropZone = document.querySelector('.player-column .choice-card')
+dropZone.addEventListener('dragover', (event) => {
+	event.preventDefault()
+})
+dropZone.addEventListener('drop', (event) => {
+	event.preventDefault()
+	const choice = event.dataTransfer.getData('text/plain');
+if (choice === 'grok' || choice === 'perplexity' || choice === 'trinity') {
+	playRound(choice)
+}
+})
