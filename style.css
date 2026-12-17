@@ -37,13 +37,14 @@ body {
   justify-items: center;
   gap: 20px;
   background: var(--matrix);
-  animation: hide-loading-screen 0.5s ease 2.5s forwards;
+  opacity: 0;
+  visibility: hidden;
 }
 
 .loading-image {
   width: min(220px, 55vw);
   height: auto;
-  animation: spin-loading-image 1.5s linear infinite;
+  animation: spin-loading-image 2.5s ease-in-out infinite;
 }
 
 .loading-label {
@@ -487,4 +488,9 @@ input {
   .rule-row span {
     border-right-width: 2px;
   }
+}
+.loading-screen.is-active {
+  opacity: 1;
+  visibility: visible;
+  animation: hide-loading-screen 0.8s ease 5s forwards;
 }

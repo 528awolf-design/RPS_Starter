@@ -4,7 +4,7 @@ let playerName = prompt('What is your name?');
 if (playerName === '' || playerName === null) {
 	playerName = 'user'
 }
-
+document.querySelector('.loading-screen').classList.add('is-active')
 document.getElementById('greeting').textContent = playerName + "\'s choice";
 document.getElementById('playerLabel').textContent = playerName
 
