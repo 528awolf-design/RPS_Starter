@@ -12,6 +12,11 @@ document.getElementById('playerLabel').textContent = playerName
 let playerWins = 0
 let computerWins = 0
 
+//Set badge variables
+let winBadge = document.getElementById('roundElaboration').value
+let loseBadge = document.getElementById('roundElaboration').value
+let tieBadge = document.getElementById('roundElaboration').value
+
 //Function that plays the game
 function playRound(playerChoice) {
 	console.log('Player picked: ' + playerChoice);
@@ -36,35 +41,44 @@ document.getElementById('computerImg').src = 'images/' + computerChoice + '.png'
 
 //Score bug
 let scoreResult
-let scoreElaboration
+const elaboration = document.getElementById('roundElaboration')
 if (playerChoice === computerChoice) {
 	scoreResult = "⚖️ The stars have aligned! Both AIs unleash equally powerful magic, leaving the battlefield in a mysterious stalemate!"
-	scoreElaboration = "TIE"
+	elaboration.classList.remove('win','lose','tie')
+	elaboration.textContent = 'TIE'
+	elaboration.classList.add('tie')
 } else if (playerChoice === 'grok' && computerChoice === 'trinity') {
 	playerWins += 1
 	scoreResult = "🐉 With lightning-fast thinking and a fiery comeback, Grok storms the castle and claims victory!"
-	scoreElaboration = "WIN"
+	elaboration.classList.remove('win','lose','tie')
+	elaboration.textContent = 'WIN'
+	elaboration.classList.add('win')
 } else if (playerChoice === 'perplexity' && computerChoice === 'grok') {
 	playerWins += 1
 	scoreResult = "📚 Armed with ancient knowledge and endless curiosity, Perplexity outsmarts the mighty Grok! A legendary victory!"
-	scoreElaboration = "WIN" 
+	elaboration.classList.remove('win','lose','tie')
+	elaboration.textContent = 'WIN'
+	elaboration.classList.add('win')
 } else if (playerChoice === 'trinity' && computerChoice === 'perplexity') {
 	playerWins += 1
 	scoreResult = "✨ From the depths of the digital cosmos, Trinity emerges victorious!"
-	scoreElaboration = "WIN"
+	elaboration.classList.remove('win','lose','tie')
+	elaboration.textContent = 'WIN'
+	elaboration.classList.add('win')
 } else {
 	computerWins += 1
 	scoreResult = "🏆 Alas, the stars have chosen another champion! Your digital destiny shall have to wait another day. Retreat, recharge, and prepare for your next legendary showdown! ✨⚔️"
-	scoreElaboration = "LOSE"
+	elaboration.classList.remove('win','lose','tie')
+	elaboration.textContent = 'LOSE'
+	elaboration.classList.add('lose')
 }
-
 
 document.getElementById("playerScore").textContent = playerWins
 document.getElementById("computerScore").textContent = computerWins
 document.getElementById("roundResult").textContent = scoreResult
-document.getElementById("roundElaboration").textContent = scoreElaboration
 }
 
+//Drag & drop feature
 document.querySelectorAll('.model-link[data-choice]').forEach((button) => {
 	const choice = button.dataset.choice
 	button.addEventListener('click', () => playRound(choice))

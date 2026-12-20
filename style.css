@@ -5,6 +5,8 @@
   --matrix: #071407;
   --line: #e6eee2;
   --ink: #0b100a;
+  --win: #437a19;
+  --lose: #580808;
 }
 
 * {
@@ -493,4 +495,18 @@ input {
   opacity: 1;
   visibility: visible;
   animation: hide-loading-screen 0.8s ease 5s forwards;
+}
+.round-elaboration {
+  text-decoration: bold;
+  border-radius:20%;
+}
+.round-elaboration.win {
+  background:var(--win);
+}
+.round-elaboration.lose {
+  background:var(--lose);
+}
+.round-elaboration.tie {
+  background:var(--line);
+  color:black;
 }
