@@ -43,6 +43,7 @@ document.getElementById('computerImg').src = 'images/' + computerChoice + '.png'
 let scoreResult
 const elaboration = document.getElementById('roundElaboration')
 if (playerChoice === computerChoice) {
+	playerWins += 0;
 	scoreResult = "⚖️ The stars have aligned! Both AIs unleash equally powerful magic, leaving the battlefield in a mysterious stalemate!"
 	elaboration.classList.remove('win','lose','tie')
 	elaboration.textContent = 'TIE'
@@ -73,6 +74,23 @@ if (playerChoice === computerChoice) {
 	elaboration.classList.add('lose')
 }
 
+//Best of 3 scores
+let winMessage
+if (playerWins === 2) {
+	playerWins = 0
+	computerWins = 0
+	winMessage = "🎉 Congratulations, " + playerName + "! You have triumphed over the digital realm and emerged victorious in this epic battle of wits! The stars themselves bow to your brilliance! 🌟"
+	//player wins
+} else if (computerWins === 2) {
+	playerWins= 0
+	computerWins = 0
+	winMessage = "😔 Unfortunately, " + playerName + ", the digital realm has chosen another champion. The stars have spoken, and it seems your journey is not yet complete. 🌌"
+	//computer wins
+}
+if (winMessage) {
+	document.getElementById('resultMessage').textContent = winMessage
+	document.getElementById('resultDialog').showModal()
+}
 document.getElementById("playerScore").textContent = playerWins
 document.getElementById("computerScore").textContent = computerWins
 document.getElementById("roundResult").textContent = scoreResult

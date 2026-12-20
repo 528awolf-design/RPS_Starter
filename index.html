@@ -60,9 +60,9 @@
       </section>
       <section class="col-12 order-4">
         <div class="model-links col-12 col-sm-auto justify-content-center">
-        <button type="button" class="model-link" draggable="true" onclick="playRound('grok')" data-choice="grok">grok</button>
-        <button type="button" class="model-link" draggable="true" onclick="playRound('perplexity')" data-choice="perplexity">perplexity</button>
-        <button type="button" class="model-link" draggable="true" onclick="playRound('trinity')" data-choice="trinity">trinity</button>
+        <button type="button" class="model-link" draggable="true" data-choice="grok">grok</button>
+        <button type="button" class="model-link" draggable="true" data-choice="perplexity">perplexity</button>
+        <button type="button" class="model-link" draggable="true" data-choice="trinity">trinity</button>
       </div>
       </section>
       <section class="how-to-play col-12 order-5">
@@ -87,6 +87,16 @@
       </section>
     </div>
   </main>
+
+  <dialog class="result-dialog" id="resultDialog" aria-labelledby="resultDialogTitle">
+    <div class="result-dialog-content">
+      <h2 id="resultDialogTitle">Game over</h2>
+      <p id="resultMessage"></p>
+      <form method="dialog">
+        <button type="submit">Continue</button>
+      </form>
+    </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

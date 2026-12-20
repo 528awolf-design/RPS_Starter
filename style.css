@@ -503,6 +503,50 @@ input {
 .round-elaboration.win {
   background:var(--win);
 }
+
+.result-dialog {
+  width: min(90vw, 480px);
+  padding: 0;
+  border: 1px solid var(--cyan);
+  border-radius: 12px;
+  background: var(--matrix);
+  color: var(--line);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.result-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.result-dialog-content {
+  padding: 28px;
+  text-align: center;
+}
+
+.result-dialog h2 {
+  margin: 0 0 16px;
+  color: var(--green);
+}
+
+.result-dialog p {
+  margin: 0 0 22px;
+  line-height: 1.6;
+}
+
+.result-dialog form {
+  margin: 0;
+}
+
+.result-dialog button {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 5px;
+  background: #71855a;
+  color: #26331f;
+  cursor: pointer;
+  font: inherit;
+}
 .round-elaboration.lose {
   background:var(--lose);
 }
