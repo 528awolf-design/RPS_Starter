@@ -2,7 +2,7 @@
 let playerName = prompt('What is your name?');
 
 if (playerName === '' || playerName === null) {
-	playerName = 'user'
+	playerName = 'player'
 }
 document.querySelector('.loading-screen').classList.add('is-active')
 document.getElementById('greeting').textContent = playerName + "\'s choice";
@@ -36,26 +36,33 @@ document.getElementById('computerImg').src = 'images/' + computerChoice + '.png'
 
 //Score bug
 let scoreResult
+let scoreElaboration
 if (playerChoice === computerChoice) {
 	scoreResult = "⚖️ The stars have aligned! Both AIs unleash equally powerful magic, leaving the battlefield in a mysterious stalemate!"
+	scoreElaboration = "TIE"
 } else if (playerChoice === 'grok' && computerChoice === 'trinity') {
 	playerWins += 1
 	scoreResult = "🐉 With lightning-fast thinking and a fiery comeback, Grok storms the castle and claims victory!"
+	scoreElaboration = "WIN"
 } else if (playerChoice === 'perplexity' && computerChoice === 'grok') {
 	playerWins += 1
-	scoreResult = "📚 Armed with ancient knowledge and endless curiosity, Perplexity outsmarts the mighty Grok! A legendary victory!" 
+	scoreResult = "📚 Armed with ancient knowledge and endless curiosity, Perplexity outsmarts the mighty Grok! A legendary victory!"
+	scoreElaboration = "WIN" 
 } else if (playerChoice === 'trinity' && computerChoice === 'perplexity') {
 	playerWins += 1
 	scoreResult = "✨ From the depths of the digital cosmos, Trinity emerges victorious!"
+	scoreElaboration = "WIN"
 } else {
 	computerWins += 1
 	scoreResult = "🏆 Alas, the stars have chosen another champion! Your digital destiny shall have to wait another day. Retreat, recharge, and prepare for your next legendary showdown! ✨⚔️"
+	scoreElaboration = "LOSE"
 }
 
 
 document.getElementById("playerScore").textContent = playerWins
 document.getElementById("computerScore").textContent = computerWins
 document.getElementById("roundResult").textContent = scoreResult
+document.getElementById("roundElaboration").textContent = scoreElaboration
 }
 
 document.querySelectorAll('.model-link[data-choice]').forEach((button) => {
