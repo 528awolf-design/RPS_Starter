@@ -22,6 +22,7 @@ body {
 body {
   background-color: var(--matrix);
   background-image: url("images/background.png");
+  background-repeat: no-repeat;
   background-size:cover;
   background-attachment:fixed;
   background-position: top;
@@ -95,6 +96,9 @@ input {
 }
 
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   min-height: 80px;
   height: auto;
   display: flex;
@@ -122,6 +126,14 @@ input {
   border: 0;
   border-radius: 5px;
   background: #71855a;
+  color: #26331f;
+  box-shadow: inset -1px -4px 0 rgba(0, 0, 0, 0.12);
+}
+
+#roundChoice {
+  border: 0;
+  border-radius: 5px;
+  background-color: #71855a;
   color: #26331f;
   box-shadow: inset -1px -4px 0 rgba(0, 0, 0, 0.12);
 }
@@ -386,7 +398,18 @@ input {
 
 @media (max-width: 767.98px) {
   body {
-    background-size: auto, 96px 150px;
+    background-size: cover;
+  }
+
+  .game-layout-row > section.order-4 {
+    order: 2 !important;
+    transform: translateY(clamp(-70px, -14vw, -50px));
+  }
+
+  .game-layout-row > section.order-4 > .model-links {
+    width: max-content;
+    margin-right: auto;
+    margin-left: auto;
   }
 
   .topbar {
@@ -436,6 +459,10 @@ input {
 
   .choice-card {
     --choice-size: min(240px, 100%);
+  }
+
+  .choice-card::before {
+    border-radius: 0;
   }
 
   .versus {

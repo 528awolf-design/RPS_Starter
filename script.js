@@ -75,13 +75,18 @@ if (playerChoice === computerChoice) {
 }
 
 //Best of 3 scores
+const roundsByFormat = {bo3: 3, bo5: 5, bo7: 7}
+const format = document.getElementById('roundChoice').value
+const totalRounds = roundsByFormat[format];
+const winsNeeded = Math.floor(totalRounds / 2) + 1
+
 let winMessage
-if (playerWins === 2) {
+if (playerWins === winsNeeded) {
 	playerWins = 0
 	computerWins = 0
 	winMessage = "🎉 Congratulations, " + playerName + "! You have triumphed over the digital realm and emerged victorious in this epic battle of wits! The stars themselves bow to your brilliance! 🌟"
 	//player wins
-} else if (computerWins === 2) {
+} else if (computerWins === winsNeeded) {
 	playerWins= 0
 	computerWins = 0
 	winMessage = "😔 Unfortunately, " + playerName + ", the digital realm has chosen another champion. The stars have spoken, and it seems your journey is not yet complete. 🌌"
