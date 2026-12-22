@@ -1,12 +1,12 @@
 :root {
-  --bar: #49583a;
-  --cyan: #9aaf7b;
-  --green: #47ff4a;
-  --matrix: #071407;
-  --line: #e6eee2;
-  --ink: #0b100a;
-  --win: #437a19;
-  --lose: #580808;
+  --bar: #13252e;
+  --cyan: #39d6c9;
+  --green: #c4ee8f;
+  --matrix: #09131b;
+  --line: #e5f2f1;
+  --ink: #071015;
+  --win: #244d3b;
+  --lose: #632b38;
 }
 
 * {
@@ -21,7 +21,7 @@ body {
 
 body {
   background-color: var(--matrix);
-  background-image: url("images/background.png");
+  background-image: linear-gradient(rgba(7, 17, 26, 0.76), rgba(7, 17, 26, 0.88)), url("images/background.png");
   background-repeat: no-repeat;
   background-size:cover;
   background-attachment:fixed;
@@ -105,7 +105,7 @@ input {
   align-items: center;
   padding: 0 12px;
   background: var(--bar);
-  border-bottom: 4px solid #4d5944;
+  border-bottom: 4px solid #276b70;
 }
 
 .topbar-row {
@@ -125,16 +125,16 @@ input {
   height: 50px;
   border: 0;
   border-radius: 5px;
-  background: #71855a;
-  color: #26331f;
+  background: #203942;
+  color: var(--line);
   box-shadow: inset -1px -4px 0 rgba(0, 0, 0, 0.12);
 }
 
 #roundChoice {
   border: 0;
   border-radius: 5px;
-  background-color: #71855a;
-  color: #26331f;
+  background-color: #203942;
+  color: var(--line);
   box-shadow: inset -1px -4px 0 rgba(0, 0, 0, 0.12);
 }
 
@@ -157,15 +157,15 @@ input {
 
 .model-link:hover,
 .model-link:focus-visible {
-  background: #8b9d70;
-  outline: 2px solid #d9ebcc;
+  background: #2c5359;
+  outline: 2px solid var(--cyan);
   outline-offset: 1px;
   transform: translateY(-2px) scale(1.04);
 }
 
 .model-link:active {
-  background: #a7bf8a;
-  box-shadow: 0 0 14px rgba(217, 235, 204, 0.75);
+  background: #35616a;
+  box-shadow: 0 0 14px rgba(57, 214, 201, 0.55);
   transform: scale(0.96);
 }
 
@@ -179,12 +179,12 @@ input {
   align-items: center;
   justify-content: space-between;
   padding: 0 10px;
-  color: #26331f;
+  color: var(--line);
   font-size: 15px;
 }
 
 .score-box strong {
-  color: #1c2817;
+  color: var(--green);
   font-size: 17px;
 }
 
@@ -209,7 +209,7 @@ input {
   line-height: 1;
   letter-spacing: 1px;
   text-transform: lowercase;
-  text-shadow: 2px 2px 0 #243c23;
+  text-shadow: 2px 2px 0 #123a3c;
 }
 
 .choice-card {
@@ -234,10 +234,10 @@ input {
   transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.player-column .choice-card:hover::before {
-  border-color: #9aaf7b;
-  background-color: #d9ebcc;
-  box-shadow: 0 0 0 5px rgba(154, 175, 123, 0.45), 0 0 24px rgba(217, 235, 204, 0.65);
+.game-layout-row:has(.model-link:active) .player-column .choice-card:hover::before {
+  border-color: var(--cyan);
+  background-color: #dff3ea;
+  box-shadow: 0 0 0 5px rgba(57, 214, 201, 0.35), 0 0 24px rgba(57, 214, 201, 0.45);
 }
 
 .choice-card img {
@@ -355,13 +355,13 @@ input {
   line-height: 52px;
   letter-spacing: 1px;
   text-transform: lowercase;
-  text-shadow: 3px 3px 0 #21351f;
+  text-shadow: 3px 3px 0 #123a3c;
 }
 
 .rules-table {
   min-height: 310px;
-  border: 3px solid #cbd4c7;
-  background: rgba(0, 0, 0, 0.84);
+  border: 3px solid #4a7274;
+  background: rgba(6, 16, 24, 0.9);
   display: grid;
   grid-template-rows: 72px 119px 119px;
   color: #eff4ec;
@@ -374,19 +374,19 @@ input {
 }
 
 .rule-header {
-  background: #72805f;
+  background: #1b424c;
   font-family: Impact, "Arial Black", sans-serif;
   font-size: 34px;
   text-transform: lowercase;
-  text-shadow: 1px 1px 0 #1d2918;
+  text-shadow: 1px 1px 0 #07131b;
 }
 
 .rule-header span,
 .rule-row span {
   display: grid;
   place-items: center;
-  border-right: 3px solid #cbd4c7;
-  border-bottom: 3px solid #cbd4c7;
+  border-right: 3px solid #4a7274;
+  border-bottom: 3px solid #4a7274;
   text-align: center;
 }
 
@@ -400,7 +400,7 @@ input {
 }
 
 .rule-row {
-  color: #6b6b71;
+  color: #d8e6e5;
   font-family: "Trebuchet MS", Arial, sans-serif;
   font-size: 20px;
   font-weight: 700;
@@ -457,18 +457,18 @@ input {
   }
 
   .scoreboard {
-    gap: 4px;
+    gap: 8px;
   }
 
   .score-box {
-    width: clamp(74px, 22vw, 86px);
-    height: 31px;
-    padding: 0 6px;
-    font-size: 11px;
+    width: clamp(98px, 30vw, 128px);
+    height: 42px;
+    padding: 0 8px;
+    font-size: 12px;
   }
 
   .score-box strong {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .game-shell {
@@ -595,10 +595,17 @@ input {
   padding: 10px 20px;
   border: 0;
   border-radius: 5px;
-  background: #71855a;
-  color: #26331f;
+  background: #203942;
+  color: var(--line);
   cursor: pointer;
   font: inherit;
+}
+
+.result-dialog button:hover,
+.result-dialog button:focus-visible {
+  background: #2c5359;
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
 }
 .round-elaboration.lose {
   background:var(--lose);
