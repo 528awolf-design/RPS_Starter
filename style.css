@@ -144,6 +144,7 @@ input {
   cursor: pointer;
   font-size: 16px;
   text-transform: lowercase;
+  transition: background-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
 }
 
 .model-link:nth-child(2) {
@@ -159,6 +160,13 @@ input {
   background: #8b9d70;
   outline: 2px solid #d9ebcc;
   outline-offset: 1px;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.model-link:active {
+  background: #a7bf8a;
+  box-shadow: 0 0 14px rgba(217, 235, 204, 0.75);
+  transform: scale(0.96);
 }
 
 .scoreboard {
@@ -223,6 +231,13 @@ input {
   border: 4px solid #0b100a;
   border-radius: 50%;
   background: #e9ede7;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.player-column .choice-card:hover::before {
+  border-color: #9aaf7b;
+  background-color: #d9ebcc;
+  box-shadow: 0 0 0 5px rgba(154, 175, 123, 0.45), 0 0 24px rgba(217, 235, 204, 0.65);
 }
 
 .choice-card img {
@@ -418,16 +433,27 @@ input {
   }
 
   .model-links {
-    gap: 5px;
+    gap: 8px;
   }
 
   .model-link,
   .model-link:nth-child(2),
   .model-link:nth-child(3) {
-    min-width: 54px;
-    height: 31px;
-    padding: 0 7px;
-    font-size: 13px;
+    height: 48px;
+    padding: 0 10px;
+    font-size: 15px;
+  }
+
+  .model-link:nth-child(1) {
+    min-width: 64px;
+  }
+
+  .model-link:nth-child(2) {
+    min-width: 112px;
+  }
+
+  .model-link:nth-child(3) {
+    min-width: 76px;
   }
 
   .scoreboard {
