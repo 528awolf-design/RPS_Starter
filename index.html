@@ -24,13 +24,35 @@
           <strong id="playerScore">0</strong>
         </div>
         <div class="score-box">
-          <span>computer:</span>
+          <span>Computer:</span>
           <strong id="computerScore">0</strong>
         </div>
       </div>
-      <div class="col-12 col-sm-auto d-flex justify-content-center">
+      <div class="navbar-controls col-12 col-sm-auto d-flex justify-content-center align-items-center">
+        <details class="rules-menu">
+          <summary class="navbar-control">how to play</summary>
+          <div class="rules-popover">
+            <div class="rules-table" role="table" aria-label="Rock paper scissors rules">
+              <div class="rule-header" role="row">
+                <span role="columnheader">grok</span>
+                <span role="columnheader">perplexity</span>
+                <span role="columnheader">trinity</span>
+              </div>
+              <div class="rule-row" role="row">
+                <span role="cell">Grok loses to Perplexity</span>
+                <span role="cell">Perplexity loses to Trinity</span>
+                <span role="cell">Trinity loses to Grok</span>
+              </div>
+              <div class="rule-row" role="row">
+                <span role="cell">Grok wins against Trinity</span>
+                <span role="cell">Perplexity wins against Grok</span>
+                <span role="cell">Trinity wins against Perplexity</span>
+              </div>
+            </div>
+          </div>
+        </details>
         <label class="visually-hidden" for="roundChoice">Match format</label>
-        <select class="form-select form-select-sm w-auto" id="roundChoice" name="roundChoice" aria-label="Match format">
+        <select class="form-select form-select-sm navbar-control text-center" id="roundChoice" name="roundChoice" aria-label="Match format">
           <option value="bo3" selected>Best of 3</option>
           <option value="bo5">Best of 5</option>
           <option value="bo7">Best of 7</option>
@@ -72,26 +94,6 @@
         <button type="button" class="model-link" draggable="true" data-choice="perplexity">perplexity</button>
         <button type="button" class="model-link" draggable="true" data-choice="trinity">trinity</button>
       </div>
-      </section>
-      <section class="how-to-play col-12 order-5">
-        <h2>how to play</h2>
-        <div class="rules-table" role="table" aria-label="Rock paper scissors rules">
-          <div class="rule-header" role="row">
-            <span role="columnheader">grok</span>
-            <span role="columnheader">perplexity</span>
-            <span role="columnheader">trinity</span>
-          </div>
-          <div class="rule-row" role="row">
-            <span role="cell">Grok loses to Perplexity</span>
-            <span role="cell">Perplexity loses to Trinity</span>
-            <span role="cell">Trinity loses to Grok</span>
-          </div>
-          <div class="rule-row" role="row">
-            <span role="cell">Grok wins against Trinity</span>
-            <span role="cell">Perplexity wins against Grok</span>
-            <span role="cell">Trinity wins against Perplexity</span>
-          </div>
-        </div>
       </section>
     </div>
   </main>

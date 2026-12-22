@@ -113,6 +113,10 @@ input {
   margin: 0;
 }
 
+.navbar-controls {
+  gap: 8px;
+}
+
 .model-links,
 .scoreboard {
   display: flex;
@@ -121,7 +125,8 @@ input {
 }
 
 .model-link,
-.score-box {
+.score-box,
+.navbar-control {
   height: 50px;
   border: 0;
   border-radius: 5px;
@@ -131,11 +136,49 @@ input {
 }
 
 #roundChoice {
-  border: 0;
-  border-radius: 5px;
-  background-color: #203942;
+  padding: 0 28px 0 10px;
+  font-size: 15px;
+}
+
+.navbar-control {
+  width: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
   color: var(--line);
-  box-shadow: inset -1px -4px 0 rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.rules-menu > summary {
+  list-style: none;
+}
+
+.rules-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.navbar-control:hover,
+.navbar-control:focus-visible,
+.rules-menu[open] > summary {
+  background: #2c5359;
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+
+.rules-popover {
+  position: fixed;
+  z-index: 1001;
+  top: 50%;
+  left: 50%;
+  width: min(1280px, calc(100vw - 16px));
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
 }
 
 .model-link {
@@ -167,6 +210,21 @@ input {
   background: #35616a;
   box-shadow: 0 0 14px rgba(57, 214, 201, 0.55);
   transform: scale(0.96);
+}
+
+@media (min-width: 768px) {
+  .game-layout-row > section.order-4 > .model-links {
+    width: 100%;
+    gap: 16px;
+  }
+
+  .game-layout-row > section.order-4 > .model-links .model-link {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 200px;
+    padding: 16px;
+    font-size: clamp(28px, 4.5vw, 56px);
+  }
 }
 
 .scoreboard {
@@ -234,7 +292,7 @@ input {
   transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.game-layout-row:has(.model-link:active) .player-column .choice-card:hover::before {
+.game-layout-row:has(.model-link:active) .player-column .choice-card::before {
   border-color: var(--cyan);
   background-color: #dff3ea;
   box-shadow: 0 0 0 5px rgba(57, 214, 201, 0.35), 0 0 24px rgba(57, 214, 201, 0.45);
@@ -341,30 +399,20 @@ input {
   pointer-events: none;
 }
 
-.how-to-play {
-  max-width: 1154px;
-  margin: 48px auto 0;
-  text-align: center;
-}
-
-.how-to-play h2 {
-  height: 52px;
-  margin: 0;
-  font-family: Impact, "Arial Black", sans-serif;
-  font-size: 38px;
-  line-height: 52px;
-  letter-spacing: 1px;
-  text-transform: lowercase;
-  text-shadow: 3px 3px 0 #123a3c;
-}
-
 .rules-table {
+  width: 100%;
   min-height: 310px;
-  border: 3px solid #4a7274;
-  background: rgba(6, 16, 24, 0.9);
+  border: 3px solid #58a7c7;
+  background: #0d3d5f;
   display: grid;
   grid-template-rows: 72px 119px 119px;
   color: #eff4ec;
+}
+
+.rules-popover .rules-table {
+  height: min(70vh, 640px);
+  min-height: 0;
+  grid-template-rows: 18% 41% 41%;
 }
 
 .rule-header,
@@ -374,7 +422,7 @@ input {
 }
 
 .rule-header {
-  background: #1b424c;
+  background: #17658b;
   font-family: Impact, "Arial Black", sans-serif;
   font-size: 34px;
   text-transform: lowercase;
@@ -385,8 +433,8 @@ input {
 .rule-row span {
   display: grid;
   place-items: center;
-  border-right: 3px solid #4a7274;
-  border-bottom: 3px solid #4a7274;
+  border-right: 3px solid #58a7c7;
+  border-bottom: 3px solid #58a7c7;
   text-align: center;
 }
 
@@ -467,6 +515,17 @@ input {
     font-size: 12px;
   }
 
+  .topbar .navbar-control {
+    width: clamp(98px, 30vw, 128px);
+    height: 42px;
+    font-size: 12px;
+  }
+
+  #roundChoice {
+    padding: 0 20px 0 8px;
+    font-size: 12px;
+  }
+
   .score-box strong {
     font-size: 14px;
   }
@@ -512,16 +571,6 @@ input {
     width: min(240px, 90vw);
   }
 
-  .how-to-play {
-    margin-top: 40px;
-  }
-
-  .how-to-play h2 {
-    height: 46px;
-    font-size: 29px;
-    line-height: 46px;
-  }
-
   .rules-table {
     height: 274px;
     grid-template-rows: 60px 107px 107px;
@@ -544,6 +593,59 @@ input {
     border-right-width: 2px;
   }
 }
+
+@media (min-width: 768px) {
+  .game-shell {
+    padding-top: 16px;
+    padding-bottom: 0;
+  }
+
+  .choice-card {
+    --choice-size: min(340px, 100%);
+  }
+}
+
+@media (min-width: 768px) and (max-height: 850px) {
+  .choice-card {
+    --choice-size: min(340px, calc(70vh - 280px), 100%);
+  }
+
+  .versus {
+    height: 90px;
+  }
+
+  .versus img {
+    width: 160px;
+    height: 90px;
+  }
+
+  .round-result,
+  .round-result::before {
+    width: min(280px, 100%);
+  }
+
+  .round-result {
+    padding: 12px;
+    font-size: clamp(11px, 1.4vw, 14px);
+  }
+}
+
+@media (min-width: 768px) and (max-height: 740px) {
+  .versus {
+    height: 72px;
+  }
+
+  .versus img {
+    width: 128px;
+    height: 72px;
+  }
+
+  .round-result,
+  .round-result::before {
+    width: min(220px, 100%);
+  }
+}
+
 .loading-screen.is-active {
   opacity: 1;
   visibility: visible;
